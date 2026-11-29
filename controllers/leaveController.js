@@ -3,7 +3,7 @@ import LeaveApplication from "../models/LeaveApplication.js"
 
 //Create leaves
 //POST/api/leaves
-export const createLeaves = async(req,res) => {
+export const createLeave = async(req,res) => {
 try{
     const session = req.session;
     const employee = await Employee.findOne({userId: session.userId})
@@ -100,4 +100,4 @@ return res.json({success: true,data:leave})
         return res.status(500).json({error:"Failed"});
     }
 }
-}
+}  
