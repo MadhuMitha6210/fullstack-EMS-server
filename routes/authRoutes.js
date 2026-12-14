@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { changePassword, login } from "../controllers/authController.js";
+import { changePassword, login,session } from "../controllers/authController.js";
 import { protect } from "../Middleware/auth.js";
 
 const authRouter = Router();
  
 authRouter.post ("/login", login) 
-authRouter.get ("/session", protect, session) 
+authRouter.get ("/session", protect, ) 
 authRouter.post ("/change-password", protect,changePassword) 
  
 export default authRouter;

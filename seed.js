@@ -1,6 +1,6 @@
 import "dotenv/config";
 import connectDB  from "./config/db.js";
-import User from "./models/User.js;"
+import User from "./models/User.js";
 import bcrypt from 'bcrypt'
 
 const TemporaryPassword = "admin123";
@@ -36,6 +36,7 @@ console.log("\nemail:", admin.email);
 console.log("password:", TemporaryPassword);
 console.log("\n change the password after login.");
 
+process.exit(0);
   } catch (error) {
 
 console.error("Seed failed:",error)

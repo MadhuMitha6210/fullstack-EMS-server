@@ -1,5 +1,5 @@
 import Employee from "../models/Employee.js";
-import LeaveApplication from "../models/LeaveApplication.js"
+import LeaveApplication from "../models/LeaveApplication.js";
 
 //Create leaves
 //POST/api/leaves
@@ -45,7 +45,7 @@ return res.json({success: true,data: leave});
 } catch(error){
     return res.status(500).json({error: "Failed"});
 }
-
+};
 //Get leaves
 //GET/api/leaves
 
@@ -57,8 +57,8 @@ if(isAdmin){
 const status = req.query.status;
 const where = status? {status} : {};
 const leaves = await LeaveApplication.find(where).populate("employeeId").sort({createdAt: -1});
-const data = leaves.map((1)=>{
-    const obj = 1.toObject();
+const data = leaves.map((l)=>{
+    const obj = l.toObject();
     return {
         ...obj,
         id: obj._id.toString(),
@@ -74,7 +74,7 @@ const employee = await Employee.findOne({
 if(!employee) return res.status(404).json({ error:"Not found"});
 const leaves = await LeaveApplication.find({
     employeeId: employee._id
-}).sort({ craetedAt: -1});
+}).sort({ createdAt: -1});
 return res.json({
     data: leaves,
     employee: {...employee,id: employee._id.toString()}
@@ -100,4 +100,3 @@ return res.json({success: true,data:leave})
         return res.status(500).json({error:"Failed"});
     }
 }
-}  

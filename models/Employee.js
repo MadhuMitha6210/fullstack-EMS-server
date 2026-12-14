@@ -11,7 +11,7 @@ const employeeSchema  = new mongoose.Schema({
     basicSalary: {type: Number,default: 0},
     allowances: {type: Number,default: 0},
     deductions: {type: Number,default: 0},
-    employentStatus: {type: String,enum:["ACTIVE","INACTIVE"] default:"ACTIVE"},
+    employentStatus: {type: String,enum:["ACTIVE","INACTIVE"], default:"ACTIVE"},
     joinDate: {type: Date,required: true},
     isDeleted: {type: Boolean,default:false},
     bio: {type: String,default:""},

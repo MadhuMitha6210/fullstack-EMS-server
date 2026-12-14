@@ -1,26 +1,36 @@
+
 import { Router } from "express";
-import cors from "cors";
-import "dotenv/config";
-import multer from "multer";
-import connectDB from "./config/db.js";
-import authRouter from "./routes/authRoutes.js";
-import employeesRouter from "./routes/employeeRoutes.js";
-import profileRouter from "./routes/profileRoutes.js";
+import { protect } from "../Middleware/auth.js";
 
-const app = express()
-const PORT = process.env.PORT || 4000;
+const profileRouter = Router();
 
-// Middleware
-app.use(cors())
-app.use(express.json())
-app.use(multer().none())
+// Get employee profile
+profileRouter.get("/", protect, async (req, res) => {
+    try {
+        const Employee = (await import("../models/Employee.js")).default;
 
-// Routes
-app.get("/", (req, res)=> res.send("Server is running"));
-app.use("/api/auth", authRouter)
-app.use("/api/employees", employeesRouter)
-app.use("/api/profile", profileRouter)
+        const employee = await Employee.findOne({
+            userId: req.session.userId
+        }).populate("userId");
 
+        if (!employee) {
+            return res.status(404).json({
+                error: "Employee not found"
+            });
+        }
 
-await connectDB()
-app.listen(PORT, ()=> console.log(`Server running on port ${PORT}`))
+        return res.status(200).json({
+            success: true,
+            data: employee
+        });
+
+    } catch (error) {
+        console.error("Get Profile Error:", error);
+
+        return res.status(500).json({
+            error: "Failed to fetch profile"
+        });
+    }
+});
+
+export default profileRouter;
