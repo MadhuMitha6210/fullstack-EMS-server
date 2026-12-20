@@ -4,6 +4,7 @@ import { inngest } from "../inngest/index.js";
 // Clock in/out for employee
 // POST /api/attendance
 export const clockInOut = async (req, res) => {
+ 
   try {
     const session = req.session;
     const employee = await Employee.findOne({ userId: session.userId })
