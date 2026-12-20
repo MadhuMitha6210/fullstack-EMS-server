@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { changePassword, login,session } from "../controllers/authController.js";
-import { protect } from "../Middleware/auth.js";
+import { protect, protectAdmin } from "../Middleware/auth.js";
 
 const authRouter = Router();
  
