@@ -114,7 +114,7 @@ const leaveApplicationRemainder = inngest.createFunction(
 
 //Cron: Check attendance at 11:30AM IST (06:00 UTC) and email absent employees
 const attendanceRemainderCron = inngest.createFunction(
-  { id: "attendance-reminder-cron", triggers: [{ cron: "0 0 6 * * *" }] },
+  { id: "attendance-reminder-cron", triggers: [{ cron: "TZ=Asia/Kolkata30 11 * * *" }] },
   //06:00UTC = 11:30PM IST
   async ({ step }) => {
     //STEP 1: GET TODAYS'S DATE RANGE (IST)
