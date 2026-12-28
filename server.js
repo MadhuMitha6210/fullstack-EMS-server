@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import multer from "multer";
 
 import connectDB from "./config/db.js";
 
@@ -22,7 +21,6 @@ const PORT = process.env.PORT || 4000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(multer().none());
 
 // Home route
 app.get("/", (req, res) => {
@@ -40,18 +38,15 @@ app.use("/api/dashboard", dashboardRouter);
 
 app.use("/api/inngest", serve({ client: inngest, functions }));
 
-// Connect database and start server
-const startServer = async () => {
-  try {
-    await connectDB();
+// Connect database
+await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error);
-    process.exit(1);
-  }
-};
+// Only start the server locally (Vercel handles it in production)
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
-startServer();
+// Export for Vercel
+export default app;
