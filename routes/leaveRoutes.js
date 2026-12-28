@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {protect, protectAdmin} from "../middleware/auth.js";
+import {protect, protectAdmin} from "../Middleware/auth.js";
 import {createLeave,getLeaves, updateLeaveStatus} from "../controllers/leaveController.js";
 
 const leaveRouter = Router();
